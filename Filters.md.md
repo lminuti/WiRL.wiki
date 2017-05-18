@@ -1,0 +1,108 @@
+## Introduction
+
+Filters can intercepts requests and responses and do whatever you want:
+
+* Modify every headers of the request or the response
+* Modify the entire content of the response
+* Do some logging
+* Raise an exception to abort the transaction
+* Silently answer to a request instead of call the right ReST resource
+
+and many more.
+
+## Getting started
+
+### Response filters
+
+The following example shows a response filter adding a header to each response.
+
+```pascal
+interface
+
+type
+  TResponsePoweredByFilter = class(TInterfacedObject, IWiRLContainerResponseFilter)
+  public
+    procedure Filter(AResponseContext: TWiRLContainerResponseContext);
+  end;
+
+implementation
+
+procedure TResponsePoweredByFilter.Filter(AResponseContext: TWiRLContainerResponseContext);
+begin
+  if AResponseContext.Response.StatusCode >= 500 then
+    AResponseContext.Response.HeaderFields['X-Powered-By'] := 'DataSnap' // ;-)
+  else
+    AResponseContext.Response.HeaderFields['X-Powered-By'] := 'WiRL';
+end;
+
+initialization
+  TWiRLFilterRegistry.Instance.RegisterFilter<TResponsePoweredByFilter>;
+
+```
+
+The filter must implement the `IWiRLContainerResponseFilter` interface and must be registered. This is a *response filter* so it's executed after the ReST resource does its work, also if the resource raise an exception.
+
+### Request filters
+
+The following example shows a request filter that check the value of a custom HTTP header.
+
+```pascal
+interface
+
+type
+  TRequestCheckerFilter = class(TInterfacedObject, IWiRLContainerRequestFilter)
+  public
+    procedure Filter(ARequestContext: TWiRLContainerRequestContext);
+  end;
+
+implementation
+
+procedure TRequestCheckerFilter.Filter(ARequestContext: TWiRLContainerRequestContext);
+begin
+  if Pos('error', ARequestContext.Request.Query) > 0 then
+    raise EWiRLWebApplicationException.Create(Format('Filter error test [%s]', [FApplication.Name]), 400);
+end;
+
+initialization
+  TWiRLFilterRegistry.Instance.RegisterFilter<TRequestCheckerFilter>;
+
+```
+In this example if the filter raise an exception the ReST resource isn't called.
+
+## Pre-matching filters
+
+The previous examples would be applied only after a suitable resource method has been selected to process the actual request. If you want a filter that run *before* the resource matching you must use a Pre-matching filters. In this case you have to simply decorate the filter with the `PreMatching` attribute.
+
+```pascal
+type
+  [PreMatching]
+  TRequestLoggerFilter = class(TInterfacedObject, IWiRLContainerRequestFilter)
+  public
+    procedure Filter(ARequestContext: TWiRLContainerRequestContext);
+  end;
+```
+
+## Name binding
+
+Something can be useful to apply a filter only to some of the resource methods. What you need is simply a brand new attribute that decorate both the filter class and the resource methods. The attribute itself must be decorated with the `NameBinding` attribute (seems tricky but isn't).
+
+```pascal
+type
+  // I declare the new attribute
+  [NameBinding]
+  ContentEncodingAttribute = class(TCustomAttribute);
+
+  // I use the new attribute to decorate the filter
+  // than I must decorate the resource method with the same attribute
+  [ContentEncoding]
+  TResponseEncodingFilter = class(TInterfacedObject, IWiRLContainerResponseFilter)
+  private
+    const ENC_GZIP = 'gzip';
+    const ENC_DEFLATE = 'deflate';
+    const ENC_IDENTITY = 'identity';
+  public
+    procedure Filter(AResponseContext: TWiRLContainerResponseContext);
+  end;
+```
+
+## Priorities
