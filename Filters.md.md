@@ -84,7 +84,7 @@ type
 
 ## Name binding
 
-Something can be useful to apply a filter only to some of the resource methods. What you need is simply a brand new attribute that decorate both the filter class and the resource methods. The attribute itself must be decorated with the `NameBinding` attribute (seems tricky but isn't).
+Something can be useful to invoke a filter only to some of the resource methods. What you need is simply a brand new attribute that decorate both the filter class and the resource methods. The attribute itself must be decorated with the `NameBinding` attribute (seems tricky but isn't).
 
 ```pascal
 type
@@ -106,3 +106,23 @@ type
 ```
 
 ## Priorities
+
+In a complex application you can have more filter before and after a resource method and you have to choose the exact order in witch they are invoked. With WiRL this is possible with the `Priority` attribute that must be use to decorate the filter class. There are some predefined priority but you can define any value you like:
+
+Name             | Value
+---------------- | -------------
+AUTHENTICATION   | 1000
+AUTHORIZATION    | 2000
+HEADER_DECORATOR | 3000
+ENTITY_CODER     | 4000
+USER             | 5000 (*default*)
+
+The filters are first ordered by theirs priority and than invoked.
+
+```pascal
+  [Priority(TWiRLPriorities.AUTHORIZATION)]
+  TAuthorizationFilter = class(TInterfacedObject, IWiRLContainerRequestFilter)
+  public
+    procedure Filter(ARequestContext: TWiRLContainerRequestContext);
+  end;
+```
