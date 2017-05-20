@@ -68,4 +68,4 @@ The `TWiRLApplication` class has some configuration options used during the auth
 * *TokenCustomHeader*: if the JWT is in a custom header you can specify which one
 * *ClaimClass*: the class that has all the custom JWT claims
 
-If you need more information about standard WiRL authentication you can read the [Authentication and Authorization](Auth.md) page.
+If you need more information about standard WiRL authentication you can read the [Authentication and Authorization](Auth) page.
