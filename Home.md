@@ -23,11 +23,11 @@ Every class decorated with the `[Path]` attribute and registered in the `TWiRLRe
 The key features of WiRL are:
 
 - [Easy server configuration](Configuration)
-- [Resource matching](ResourceRatching)
-- [Handling parameters](HandlingParameters)
+- [Resource matching](Resource matching)
+- [Handling parameters](Handling Parameters)
 - [Content negotiation](MessageBody)
-- [Entity persistence](EntityPersistence)
+- [Entity persistence](Entity Persistence)
 - [Filters](Filters)
-- [Context Injection](ContextInjection)
-- [Authentication and Authorization](Auth)
+- [Context Injection](Context Injection)
+- [Authentication and Authorization](Authentication and Authorization)
 - [Documentation](Documentation) (via [swagger](http://swagger.io/))
