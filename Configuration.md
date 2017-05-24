@@ -1,6 +1,6 @@
 ## Basic configuration
 
-A WiRL application is basically an HTTP server with a routing system that follow the ReST specification. The *core* of the application is the *Engine* that handle all the HTTP requests and send each one to the right sub-module called *Application*. Each application has its own resources and filters used to process the requests.
+A WiRL application is basically an HTTP server with a routing system that follow the ReST specification. The *core* of the application is the *Engine* that handles all the HTTP requests and sends each one to the right sub-module called *Application*. Each application has its own resources and filters used to process the requests.
 
 The following example shows a basic configuration:
 
@@ -26,7 +26,7 @@ begin
 end;
 ```
 
-This configuration define an *application* that answers to URLs like this:
+This configuration defines an *application* that answers to URLs like this:
 
 > http://localhost:8080/rest/app/*<resource_path>*
 
@@ -34,7 +34,7 @@ This configuration define an *application* that answers to URLs like this:
 
 The WiRL engine can handle many *sub-applications*, each application can have different resources, filters and authentication systems but they can also be shared.
 
-Let's try with an examples:
+Let's try with an example:
 
 ```pascal
 begin
@@ -56,7 +56,7 @@ begin
   // ...
 end;
 ```
-In this example we configure two applications, the first handle two resources: *TAuthResource* and *TMonitorResource* the second three resources: *TOrderResource*, *TCustomerResource* and *TMonitorResource*. As you can see the *TMonitorResource* is used by both applications. You can notice that the `SetResources` method has two different syntax, the first is for compatibility with the older version of Delphi.
+In this example we configure two applications, the first handles two resources: *TAuthResource* and *TMonitorResource* the second three resources: *TOrderResource*, *TCustomerResource* and *TMonitorResource*. As you can see the *TMonitorResource* is used by both applications. You can notice that the `SetResources` method has two different syntax, the first is for compatibility with the older version of Delphi.
 
 ## Security
 
