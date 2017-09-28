@@ -7,17 +7,19 @@ The following example shows a basic configuration:
 ```pascal
 begin
   // Create http server
-  FServer := TWiRLhttpServerIndy.Create;
+  FServer := TWiRLhttpServer.Create(nil);
 
-  // Engine configuration
-  FServer.ConfigureEngine('/rest')
+  // Server configuration
+  FServer
     .SetPort(8080)
-    .SetName('WiRL Demo')
     .SetThreadPoolSize(5)
+    // Engine configuration
+    .AddEngine<TWiRLEngine>('/rest')
+    .SetEngineName('WiRL Demo')
 
-    // Application configuration
+    // Main application configuration
     .AddApplication('/app')
-      .SetName('Default App')
+      .SetAppName('Default App')
       .SetResources('*')
       .SetFilters('*')
   ;
@@ -29,6 +31,10 @@ end;
 This configuration defines an *application* that answers to URLs like this:
 
 > http://localhost:8080/rest/app/*<resource_path>*
+
+## Engines
+
+Every WiRL server should have at last one engine. An engine is an object that know what to do with an HTTP request. WiRL offers three engine: `TWiRLEngine` is the basic engine that handle ReST request, `TWiRLFileSystemEngine` is capable of server static files and `TWiRLhttpEngine` provides an `OnExecute` event where the developer can handle the request.
 
 ## Applications
 
