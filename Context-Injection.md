@@ -18,8 +18,9 @@ type
  
 ```
 
-The `Context` attribute can be used to decorate *instance variables*, *properties* and *method parameters*. WiRL provides to inject the correct object to your variables before the resource method is invoked. WiRL match the correct object by its class. These are the class that you can inject:
+The `Context` attribute can be used to decorate *instance variables*, *properties* and *method parameters*. WiRL provides to inject the correct object to your variables before the resource method is invoked. WiRL matches the right object by its class. These are the class that you can inject:
 
+* `TWiRLServer`: the WiRL server
 * `TWiRLEngine`: the WiRL engine
 * `TWiRLApplication`: the current WiRL application
 * `TWiRLRequest`: the current HTTP request
