@@ -17,7 +17,7 @@ The main feature of WiRL is the mapping of any class in a web resource using som
   end;  
 ```
 
-Every class decorated with the `[Path]` attribute and registered in the `TWiRLResourceRegistry` is a web resource associated with a specific path. The input parameters of the methods are read from the HTTP request, WiRL try to find the right parameter value using some built-in attrubutes: `[PathParam]`, `[QueryParam]`, `[BodyParam]` and many others. Then inject the correct value into the parameters. If the parameter type is an object WiRL try to build the object using a *MessageBodyReader* a special customizable class factory. The result type is handled in the same way but with a *MessageBodyWriter*.
+Every class decorated with the `[Path]` attribute and registered in the `TWiRLResourceRegistry` is a web resource associated with a specific path. The input parameters of the methods are read from the HTTP request, WiRL try to find the right parameter value using some built-in attributes: `[PathParam]`, `[QueryParam]`, `[BodyParam]` and many others. Then inject the correct value into the parameters. If the parameter type is an object WiRL try to build the object using a *MessageBodyReader* a special customizable class factory. The result type is handled in the same way but with a *MessageBodyWriter*.
 
 ## Features
 The key features of WiRL are:

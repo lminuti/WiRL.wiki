@@ -1,12 +1,12 @@
 ## Introduction
 
-Filters can intercepts requests and responses and do whatever you want:
+Filters can intercept requests and responses and do whatever you want:
 
-* Modify every headers of the request or the response
+* Modify every header of the request or the response
 * Modify the entire content of the response
 * Do some logging
 * Raise an exception to abort the transaction
-* Silently answer to a request instead of call the right ReST resource
+* Silently answer to a request instead of calling the right ReST resource
 
 and many more.
 
@@ -40,11 +40,11 @@ initialization
 
 ```
 
-The filter must implement the `IWiRLContainerResponseFilter` interface and must be registered. This is a *response filter* so it's executed after the ReST resource does its work, also if the resource raise an exception.
+The filter must implement the `IWiRLContainerResponseFilter` interface and must be registered. This is a *response filter* so it's executed after the ReST resource does its work, also if the resource raises an exception.
 
 ### Request filters
 
-The following example shows a request filter that check the value of a custom HTTP header.
+The following example shows a request filter that checks the value of a custom HTTP header.
 
 ```pascal
 interface
@@ -71,7 +71,7 @@ In this example if the filter raise an exception the ReST resource isn't called.
 
 ## Pre-matching filters
 
-The previous examples would be applied only after a suitable resource method has been selected to process the actual request. If you want a filter that run *before* the resource matching you must use a Pre-matching filters. In this case you have to simply decorate the filter with the `PreMatching` attribute.
+The previous examples would be applied only after a suitable resource method has been selected to process the actual request. If you want a filter that runs *before* the resource matching you must use a Pre-matching filters. In this case you have to simply decorate the filter with the `PreMatching` attribute.
 
 ```pascal
 type
@@ -84,7 +84,7 @@ type
 
 ## Name binding
 
-Something can be useful to invoke a filter only to some of the resource methods. What you need is simply a brand new attribute that decorate both the filter class and the resource methods. The attribute itself must be decorated with the `NameBinding` attribute (seems tricky but isn't).
+Something can be useful to invoke a filter only to some of the resource methods. What you need is simply a brand new attribute that decorates both the filter class and the resource methods. The attribute itself must be decorated with the `NameBinding` attribute (seems tricky but isn't).
 
 ```pascal
 type
@@ -107,7 +107,7 @@ type
 
 ## Priorities
 
-In a complex application you can have more filter before and after a resource method and you have to choose the exact order in witch they are invoked. With WiRL this is possible with the `Priority` attribute that must be use to decorate the filter class. There are some predefined priority but you can define any value you like:
+In a complex application you can have more filter before and after a resource method and you have to choose the exact order in which they are invoked. With WiRL this is possible with the `Priority` attribute that must be used to decorate the filter class. There are some predefined priorities but you can define any value you like:
 
 Name             | Value
 ---------------- | -------------
@@ -117,7 +117,7 @@ HEADER_DECORATOR | 3000
 ENTITY_CODER     | 4000
 USER             | 5000 (*default*)
 
-The filters are first ordered by theirs priority and than invoked.
+The filters are first ordered by theirs priority and then invoked.
 
 ```pascal
   [Priority(TWiRLPriorities.AUTHORIZATION)]

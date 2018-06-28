@@ -1,6 +1,6 @@
 ## Introduction
 
-One of the main feature of WiRL is the fact that you can use any class to build you resources, there's no need to inherit from a specific class. But sometime can be useful to ask WiRL some objects to work with, the first two examples that come to mind are the *HTTP request* and the *HTTP response*. As always you can give instructions to WiRL using attributes.
+One of the main features of WiRL is the fact that you can use any class to build your resources, there's no need to inherit from a specific class. But sometimes can be useful to ask WiRL some objects to work with, the first two examples that come to mind are the *HTTP request* and the *HTTP response*. As always you can give instructions to WiRL using attributes.
 
 The following example shows how to inject the request and the response to a resource, in this case the attribute is `Context`.
 
@@ -31,13 +31,13 @@ The `Context` attribute can be used to decorate *instance variables*, *propertie
 
 ## Custom injection
 
-If you have a custom class that you need to use in many resources, you can build your own *context injection factory*. Some examples of object that you can inject are:
+If you have a custom class that you need to use in many resources, you can build your own *context injection factory*. Some examples of objects that you can inject are:
 
 * A configuration
-* A object/data module with your business logic
-* A object that parse some HTTP headers
+* An object/data module with your business logic
+* An object that parses some HTTP headers
 
-Last example is especially interesting because you can write the code to parse an HTTP header (or any part of the request) and simply inject this object wherever you want.
+The last example is especially interesting because you can write the code to parse an HTTP header (or any part of the request) and simply inject this object wherever you want.
 
 Let's see a basic example:
 
@@ -78,4 +78,4 @@ initialization
   TWiRLContextInjectionRegistry.Instance.RegisterFactory<TMyClass>(TMyClassFactory);
 ```
 
-So you need to define your class, a factory that is capable of create the class and register both classes. The interesting part is that in the *CreateContext* method of the factory you have a reference to `TWiRLContext`, so basically you have access to the HTTP request (and many more information) and you can create the class accordingly.
+So you need to define your class, a factory that is capable of creating the class and register both classes. The interesting part is that in the *CreateContext* method of the factory you have a reference to `TWiRLContext`, so basically you have access to the HTTP request (and much more information) and you can create the class accordingly.
